@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="description" content="Videojuego HTML5 con eventos, WebSocket, ranking en tiempo real, LocalStorage y soporte offline PWA." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Globos UCP" />
+
+    <title>Globos Explosivos UCP - PWA</title>
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="layout">
+        <section class="game-card">
+            <header class="hero">
+                <div>
+                    <p class="tag">Iteración Web - UCP | TP2 + TP3</p>
+                    <h1>Globos Explosivos</h1>
+                    <p>Hacé clic en los globos, sumá puntos, enviá eventos por WebSocket e instalá el juego como PWA offline.</p>
+                </div>
+                <div class="status-stack">
+                    <div class="connection" id="connectionStatus">Desconectado</div>
+                    <div class="offline-status" id="networkStatus">Verificando red...</div>
+                </div>
+            </header>
+
+            <section class="pwa-panel">
+                <div>
+                    <h2>Modo PWA</h2>
+                    <p id="pwaStatus">Service Worker pendiente de registro.</p>
+                    <p class="small">El juego queda cacheado para poder abrirse sin conexión. El ranking WebSocket solo funciona cuando hay internet.</p>
+                </div>
+                <button id="installBtn" class="secondary" disabled>Instalar app</button>
+            </section>
+
+            <section class="player-panel">
+                <label for="playerName">Nombre del jugador</label>
+                <input type="text" id="playerName" placeholder="Ej: Jose" maxlength="18" />
+                <button id="saveNameBtn">Guardar nombre</button>
+            </section>
+
+            <section class="stats-panel">
+                <article>
+                    <span>Puntaje</span>
+                    <strong id="score">0</strong>
+                </article>
+                <article>
+                    <span>Tiempo</span>
+                    <strong><span id="time">30</span>s</strong>
+                </article>
+                <article>
+                    <span>Globos explotados</span>
+                    <strong id="popped">0</strong>
+                </article>
+            </section>
+
+            <section class="buttons">
+                <button id="startBtn">Iniciar partida</button>
+                <button id="resetLocalBtn" class="secondary">Reiniciar datos locales</button>
+            </section>
+
+            <section id="gameZone" class="game-zone">
+                <p class="message">Ingresá tu nombre y presioná “Iniciar partida”.</p>
+            </section>
+        </section>
+
+        <aside class="side-card">
+            <section>
+                <h2>Ranking en tiempo real</h2>
+                <p class="small">Datos recibidos desde el servidor WebSocket.</p>
+                <ol id="rankingList" class="ranking-list">
+                    <li>Esperando datos...</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2>Eventos locales</h2>
+                <p class="small">Eventos acumulados en LocalStorage para control de la partida.</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Evento</th>
+                            <th>Cantidad</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eventTable"></tbody>
+                </table>
+            </section>
+
+            <section>
+                <h2>Último evento enviado</h2>
+                <pre id="lastEvent">Todavía no se envió ningún evento.</pre>
+            </section>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
